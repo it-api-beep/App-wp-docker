@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client WP</title>
+  <script defer src="main.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="sortie"></div>
+  <form id="login-form" class="form" action="#" method="post">
+    <h1>Connexion</h1>
+    <p>Accès espace entreprise</p>
+    <div>
+      <label for="login">Login :</label><br>
+      <input type="text" id="login" name="username" required>
+    </div>
+    <br>
+    <div>
+      <label for="password">Mot de passe :</label><br>
+      <input type="password" id="password" name="password" required>
+    </div>
+    <br>
+    <button type="submit">Se connecter</button>
+  </form>
+  <script>
+    const urlApi = "http://localhost:8080/wp-json";
+    const $loginForm = document.querySelector("#login-form");
+    $loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const dataForm = new FormData($loginForm);
+      const data = Object.fromEntries(dataForm.entries());
+      console.log(data);
+      try {
+        const args = {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(data)
+        };
+        const resp = await fetch(`${urlApi}/jwt-auth/v1/token`, args);
+        const dataServer = await resp.json();
+        console.log(dataServer)
+        if (dataServer.token) {
+          const user = {}
+          user.token = dataServer.token
+          user.email = dataServer.user_email
+          user.name = dataServer.user_display_name
+          sessionStorage.user = JSON.stringify(user)
+          window.location.href = "backoffice.html"
+          return
+        } else {
+          alert('erreur de log/pass')
+        }
+      }
+      catch (err) {
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+
+</html>
