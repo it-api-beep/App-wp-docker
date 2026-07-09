@@ -2,31 +2,32 @@
 STRUCTURE GENERALE
 ========================== */
 * {
-    box-sizing:border-box;
+    box-sizing: border-box;
 }
 body {
-    font-family:Arial,sans-serif;
-    margin:0;
-    padding:20px;
-    background:#f4f6f8;
-    color:#333;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #f4f6f8;
+    color: #333;
 }
 .titre-dashboard {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
 }
 .titre-dashboard h1 {
-    margin:0;
-    font-size:28px;
+    margin: 0;
+    font-size: 28px;
 }
 .backoffice-container {
-    display:flex;
-    gap:20px;
-    width:100%;
-    align-items:stretch;
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    align-items: stretch;
 }
+
 /* ==========================
 BOUTONS GENERAUX
 ========================== */
@@ -35,244 +36,318 @@ BOUTONS GENERAUX
 .btn-logo,
 .btn-continent,
 .actions-formulaire button,
-#form-entreprise button {
-    border:none;
-    border-radius:8px;
-    background:#555;
-    color:white;
-    font-weight:bold;
-    cursor:pointer;
-    transition:0.3s;
+.actions-formulaire input[type="submit"],
+#form-entreprise button,
+#form-entreprise input[type="submit"],
+#form-edit-entreprise button,
+#form-edit-entreprise input[type="submit"] {
+    border: none;
+    border-radius: 8px;
+    background: #555;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    padding: 12px 20px;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
-#btn-ajouter-entreprise {
-    padding:12px 20px;
-    font-size:15px;
-}
+
 #btn-ajouter-entreprise:hover,
 .modifier-entreprise:hover,
 .btn-logo:hover,
 .btn-continent:hover,
 .actions-formulaire button:hover,
-#form-entreprise button:hover {
-    background:#333;
-    transform:translateY(-2px);
+.actions-formulaire input[type="submit"]:hover,
+#form-entreprise button:hover,
+#form-entreprise input[type="submit"]:hover,
+#form-edit-entreprise button:hover,
+#form-edit-entreprise input[type="submit"]:hover {
+    background: #333;
+    transform: translateY(-2px);
 }
+
 /* ==========================
 LISTE ENTREPRISES
 ========================== */
 .liste-panel {
-    width:30%;
-    background:white;
-    padding:20px;
-    border-radius:12px;
-    box-shadow:0 3px 12px rgba(0,0,0,0.1);
+    width: 30%;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
 }
 .liste-panel h2 {
-    margin-top:0;
+    margin-top: 0;
 }
 .card.entreprise {
-    padding:15px;
-    margin-bottom:10px;
-    background:#fafafa;
-    border-radius:10px;
-    border:1px solid #ddd;
-    cursor:pointer;
-    transition:0.3s;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #fafafa;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: 0.3s;
 }
 .card.entreprise:hover {
-    background:#eee;
-    transform:translateX(5px);
+    background: #eee;
+    transform: translateX(5px);
 }
 .card.entreprise.active {
-    background:#ddd;
+    background: #ddd;
 }
 .card.entreprise h3 {
-    margin:0;
-    font-size:18px;
+    margin: 0;
+    font-size: 18px;
 }
 .entreprise-header {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 .entreprise-header ul {
-    margin:0;
-    padding-left:20px;
+    margin: 0;
+    padding-left: 20px;
 }
 .entreprise-actions {
-    display:flex;
+    display: flex;
 }
 .supprimer-entreprise {
-    border:none;
-    background:none;
-    cursor:pointer;
-    font-size:18px;
-    transition:0.3s;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
 }
 .supprimer-entreprise:hover {
-    transform:scale(1.2);
+    transform: scale(1.2);
 }
+
 /* ==========================
 DETAILS ENTREPRISE
 ========================== */
 .details-panel {
-    width:45%;
-    background:white;
-    padding:25px;
-    border-radius:12px;
-    box-shadow:0 3px 12px rgba(0,0,0,0.1);
+    width: 45%;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
 }
 .details-header {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 .modifier-entreprise {
-    padding:8px 14px;
-    font-size:18px;
+    padding: 8px 14px;
+    font-size: 18px;
 }
 #details-entreprise {
-    font-size:16px;
+    font-size: 16px;
 }
 #details-entreprise p {
-    padding:10px 0;
-    border-bottom:1px solid #eee;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
 }
+
 /* ==========================
 LOGO
 ========================== */
 .logo-panel {
-    width:25%;
-    background:white;
-    padding:25px;
-    border-radius:12px;
-    box-shadow:0 3px 12px rgba(0,0,0,0.1);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
+    width: 25%;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 .logo-panel h2 {
-    margin-top:0;
+    margin-top: 0;
 }
 #logo-entreprise {
-    width:100%;
-    min-height:220px;
-    background:#fafafa;
-    border:1px solid #ddd;
-    border-radius:10px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    gap:15px;
+    width: 100%;
+    min-height: 220px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
 }
 .logo-entreprise {
-    max-width:200px;
-    max-height:200px;
-    object-fit:contain;
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: contain;
 }
 .btn-logo {
-    padding:10px 18px;
+    padding: 10px 18px;
 }
+
 /* ==========================
-FORMULAIRE AJOUT
+FORMULAIRES (AJOUT & EDIT)
 ========================== */
 #formulaire-entreprise {
-    margin-top:30px;
-    padding-top:25px;
-    border-top:1px solid #ddd;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #ddd;
 }
 #form-entreprise,
 #form-edit-entreprise {
-    display:flex;
-    flex-direction:column;
-    gap:12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 #form-entreprise label,
 #form-edit-entreprise label {
-    font-weight:bold;
+    font-weight: bold;
 }
 #form-entreprise input,
 #form-entreprise select,
 #form-edit-entreprise input,
 #continent-container select {
-    padding:12px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    font-size:15px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
 }
 input:focus,
 select:focus {
-    outline:none;
-    border-color:#555;
+    outline: none;
+    border-color: #555;
 }
+
+/* Style spécifique des boutons Submit */
+#form-entreprise button[type="submit"],
+#form-entreprise input[type="submit"],
+#form-edit-entreprise button[type="submit"],
+#form-edit-entreprise input[type="submit"],
+.actions-formulaire button[type="submit"],
+.actions-formulaire input[type="submit"] {
+    background: #555;
+    color: #fff;
+    padding: 14px 24px;
+    min-height: 48px;
+    font-size: 16px;
+    width: 100%;
+}
+
 /* ==========================
-EDITION
+EDITION & CONTINENTS
 ========================== */
 #form-edit-entreprise {
-    margin-top:20px;
+    margin-top: 20px;
 }
 .actions-formulaire {
-    display:flex;
-    justify-content:flex-end;
-    gap:15px;
-    margin-top:25px;
-}
-.actions-formulaire button {
-    padding:12px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
 }
 #annuler-edition {
-    background:#ddd;
-    color:#333;
+    background: #ddd;
+    color: #333;
 }
 #annuler-edition:hover {
-    background:#bbb;
-}
-.actions-formulaire button[type="submit"] {
-    background:#555;
+    background: #bbb;
 }
 .btn-continent {
-    width:100%;
-    padding:12px;
-    margin-top:15px;
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
 }
 #continent-container {
-    display:flex;
-    flex-direction:column;
-    gap:10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
+
 /* ==========================
 UTILITAIRES
 ========================== */
 .hidden {
-    display:none;
+    display: none;
 }
+
 /* ==========================
 RESPONSIVE
 ========================== */
-@media(max-width:900px){
+@media(max-width: 900px) {
     .backoffice-container {
-        flex-direction:column;
+        flex-direction: column;
     }
     .liste-panel,
     .details-panel,
     .logo-panel {
-        width:100%;
+        width: 100%;
     }
     .titre-dashboard {
-        flex-direction:column;
-        align-items:flex-start;
-        gap:15px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
     }
 }
-@media(max-width:500px){
+@media(max-width: 500px) {
     body {
-        padding:10px;
+        padding: 10px;
     }
     .actions-formulaire {
-        flex-direction:column;
+        flex-direction: column;
     }
-    .actions-formulaire button {
-        width:100%;
+    .actions-formulaire button,
+    .actions-formulaire input[type="submit"] {
+        width: 100%;
     }
+}
+
+/* ==========================================
+   BOUTONS BACKOFFICE (FAQ & DÉCONNEXION)
+   ========================================== */
+.faqs, 
+.btn-deconnexion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.faqs {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    margin-right: 8px;
+}
+.faqs:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    border-color: #94a3b8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+}
+.btn-deconnexion {
+    background-color: #ef4444;
+    color: #ffffff;
+    border: 1px solid transparent;
+}
+.btn-deconnexion:hover {
+    background-color: #dc2626;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+}
+.faqs:active, 
+.btn-deconnexion:active {
+    transform: translateY(0);
+    box-shadow: none;
 }
