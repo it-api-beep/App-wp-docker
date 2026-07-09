@@ -1,40 +1,95 @@
-/* STRUCTURE GENERALE */
+/* ==========================
+STRUCTURE GENERALE
+========================== */
+* {
+    box-sizing:border-box;
+}
 body {
     font-family:Arial,sans-serif;
     margin:0;
     padding:20px;
     background:#f4f6f8;
+    color:#333;
 }
 .titre-dashboard {
     display:flex;
     align-items:center;
     justify-content:space-between;
-    margin-bottom:20px;
+    margin-bottom:25px;
 }
 .titre-dashboard h1 {
     margin:0;
+    font-size:28px;
 }
 .backoffice-container {
     display:flex;
     gap:20px;
     width:100%;
+    align-items:stretch;
 }
-/* BOUTON AJOUT */
-#btn-ajouter-entreprise {
-    padding:12px 20px;
+/* ==========================
+BOUTONS GENERAUX
+========================== */
+#btn-ajouter-entreprise,
+.modifier-entreprise,
+.btn-logo,
+.btn-continent,
+.actions-formulaire button,
+#form-entreprise button {
     border:none;
     border-radius:8px;
     background:#555;
     color:white;
-    font-size:15px;
     font-weight:bold;
     cursor:pointer;
     transition:0.3s;
 }
-#btn-ajouter-entreprise:hover {
-    background:#333;
+#btn-ajouter-entreprise {
+    padding:12px 20px;
+    font-size:15px;
 }
-/* BOUTON DE SUPPRESSION */
+#btn-ajouter-entreprise:hover,
+.modifier-entreprise:hover,
+.btn-logo:hover,
+.btn-continent:hover,
+.actions-formulaire button:hover,
+#form-entreprise button:hover {
+    background:#333;
+    transform:translateY(-2px);
+}
+/* ==========================
+LISTE ENTREPRISES
+========================== */
+.liste-panel {
+    width:30%;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.1);
+}
+.liste-panel h2 {
+    margin-top:0;
+}
+.card.entreprise {
+    padding:15px;
+    margin-bottom:10px;
+    background:#fafafa;
+    border-radius:10px;
+    border:1px solid #ddd;
+    cursor:pointer;
+    transition:0.3s;
+}
+.card.entreprise:hover {
+    background:#eee;
+    transform:translateX(5px);
+}
+.card.entreprise.active {
+    background:#ddd;
+}
+.card.entreprise h3 {
+    margin:0;
+    font-size:18px;
+}
 .entreprise-header {
     display:flex;
     justify-content:space-between;
@@ -46,111 +101,52 @@ body {
 }
 .entreprise-actions {
     display:flex;
-    gap:8px;
 }
 .supprimer-entreprise {
     border:none;
     background:none;
-    font-size:18px;
     cursor:pointer;
+    font-size:18px;
     transition:0.3s;
 }
 .supprimer-entreprise:hover {
     transform:scale(1.2);
 }
-/* BOUTON DE MODIFICATION */
+/* ==========================
+DETAILS ENTREPRISE
+========================== */
+.details-panel {
+    width:45%;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.1);
+}
 .details-header {
     display:flex;
     justify-content:space-between;
     align-items:center;
 }
 .modifier-entreprise {
-    border:none;
-    background:#555;
-    color:white;
-    padding:8px 12px;
-    border-radius:8px;
-    cursor:pointer;
+    padding:8px 14px;
     font-size:18px;
-    transition:0.3s;
-}
-.modifier-entreprise:hover {
-    background:#333;
-    transform:scale(1.05);
-}
-/* BOUTON MODIFICATION LOGO */
-#logo-entreprise {
-    flex-direction:column;
-    gap:15px;
-}
-.btn-logo {
-    padding:10px 18px;
-    border:none;
-    border-radius:8px;
-    background:#555;
-    color:white;
-    font-size:15px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:0.3s;
-}
-.btn-logo:hover {
-    background:#333;
-    transform:translateY(-2px);
-}
-/* PANNEAU GAUCHE */
-.liste-panel {
-    width:30%;
-    background:white;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 3px 10px rgba(0,0,0,0.1);
-}
-.liste-panel h2 {
-    margin-top:0;
-}
-.card.entreprise {
-    padding:15px;
-    margin-bottom:10px;
-    background:#fafafa;
-    border-radius:8px;
-    cursor:pointer;
-    border:1px solid #ddd;
-    transition:0.3s;
-}
-.card.entreprise:hover {
-    background:#e5e5e5;
-    transform:translateX(5px);
-}
-.card.entreprise h3 {
-    margin:0;
-    font-size:18px;
-}
-/* PANNEAU DETAILS */
-.details-panel {
-    width:45%;
-    background:white;
-    padding:25px;
-    border-radius:10px;
-    box-shadow:0 3px 10px rgba(0,0,0,0.1);
-}
-.details-panel h2 {
-    margin-top:0;
 }
 #details-entreprise {
     font-size:16px;
 }
 #details-entreprise p {
-    padding:8px 0;
+    padding:10px 0;
     border-bottom:1px solid #eee;
 }
-/* PANNEAU LOGO */
+/* ==========================
+LOGO
+========================== */
 .logo-panel {
     width:25%;
     background:white;
     padding:25px;
-    border-radius:10px;
-    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    border-radius:12px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.1);
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -160,135 +156,71 @@ body {
 }
 #logo-entreprise {
     width:100%;
-    min-height:200px;
+    min-height:220px;
     background:#fafafa;
     border:1px solid #ddd;
-    border-radius:8px;
+    border-radius:10px;
     display:flex;
+    flex-direction:column;
     justify-content:center;
     align-items:center;
+    gap:15px;
 }
 .logo-entreprise {
     max-width:200px;
     max-height:200px;
-    width:auto;
-    height:auto;
     object-fit:contain;
 }
-/* FORMULAIRE ENTREPRISE */
+.btn-logo {
+    padding:10px 18px;
+}
+/* ==========================
+FORMULAIRE AJOUT
+========================== */
 #formulaire-entreprise {
     margin-top:30px;
-    padding-top:20px;
+    padding-top:25px;
     border-top:1px solid #ddd;
 }
-#formulaire-entreprise h2 {
-    margin-bottom:20px;
-}
-#form-entreprise {
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-}
-#form-entreprise label {
-    font-weight:bold;
-}
-#form-entreprise input,
-#form-entreprise select {
-    padding:10px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    font-size:15px;
-}
-#form-entreprise input:focus,
-#form-entreprise select:focus {
-    outline:none;
-    border-color:#555;
-}
-#form-entreprise button {
-    margin-top:15px;
-    padding:12px;
-    border:none;
-    border-radius:8px;
-    background:#555;
-    color:white;
-    font-weight:bold;
-    cursor:pointer;
-    transition:0.3s;
-}
-#form-entreprise button:hover {
-    background:#333;
-}
-/* FORMULAIRE EDITION ENTREPRISE */
+#form-entreprise,
 #form-edit-entreprise {
     display:flex;
     flex-direction:column;
-    gap:15px;
-    margin-top:20px;
+    gap:12px;
 }
+#form-entreprise label,
 #form-edit-entreprise label {
     font-weight:bold;
-    color:#333;
-    margin-top:5px;
 }
-#form-edit-entreprise input {
-    padding:12px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    font-size:15px;
-    transition:0.3s;
-}
-#form-edit-entreprise input:focus {
-    outline:none;
-    border-color:#555;
-    box-shadow:0 0 5px rgba(0,0,0,0.15);
-}
-/* Bloc boutons */
-.actions-formulaire {
-    display:flex;
-    justify-content:flex-end;
-    gap:15px;
-    margin-top:25px;
-}
-/* Bouton général */
-.actions-formulaire button {
-    padding:12px 20px;
-    border:none;
-    border-radius:8px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:0.3s;
-}
-/* Edition Continent */
-.btn-continent {
-    width:100%;
-    margin-top:20px;
-    padding:12px;
-    border:none;
-    border-radius:8px;
-    background:#555;
-    color:white;
-    font-size:15px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:0.3s;
-}
-.btn-continent:hover {
-    background:#333;
-    transform:translateY(-2px);
-}
-#continent-container {
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    margin-top:15px;
-}
+#form-entreprise input,
+#form-entreprise select,
+#form-edit-entreprise input,
 #continent-container select {
     padding:12px;
     border:1px solid #ccc;
     border-radius:8px;
     font-size:15px;
 }
-/* Annuler */
+input:focus,
+select:focus {
+    outline:none;
+    border-color:#555;
+}
+/* ==========================
+EDITION
+========================== */
+#form-edit-entreprise {
+    margin-top:20px;
+}
+.actions-formulaire {
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+    margin-top:25px;
+}
+.actions-formulaire button {
+    padding:12px 20px;
+}
 #annuler-edition {
     background:#ddd;
     color:#333;
@@ -296,36 +228,51 @@ body {
 #annuler-edition:hover {
     background:#bbb;
 }
-/* Enregistrer */
 .actions-formulaire button[type="submit"] {
     background:#555;
-    color:white;
 }
-.actions-formulaire button[type="submit"]:hover {
-    background:#333;
-    transform:translateY(-2px);
+.btn-continent {
+    width:100%;
+    padding:12px;
+    margin-top:15px;
 }
-/* Titre édition */
-#details-entreprise h2 {
-    margin-bottom:25px;
+#continent-container {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
 }
-/* ELEMENTS UTILITAIRES */
+/* ==========================
+UTILITAIRES
+========================== */
 .hidden {
     display:none;
 }
-/* RESPONSIVE MOBILE */
-@media(max-width:800px){
-.backoffice-container {
-    flex-direction:column;
+/* ==========================
+RESPONSIVE
+========================== */
+@media(max-width:900px){
+    .backoffice-container {
+        flex-direction:column;
+    }
+    .liste-panel,
+    .details-panel,
+    .logo-panel {
+        width:100%;
+    }
+    .titre-dashboard {
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
 }
-.liste-panel,
-.details-panel,
-.logo-panel {
-    width:auto;
-}
-.titre-dashboard {
-    flex-direction:column;
-    align-items:flex-start;
-    gap:15px;
-}
+@media(max-width:500px){
+    body {
+        padding:10px;
+    }
+    .actions-formulaire {
+        flex-direction:column;
+    }
+    .actions-formulaire button {
+        width:100%;
+    }
 }

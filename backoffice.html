@@ -5,7 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>Tableau de bord</title>
+
   <link rel="stylesheet" href="backoffice.css">
+
   <script src="backoffice.js" defer></script>
   <script src="entreprise.js" defer></script>
 </head>
@@ -13,42 +15,56 @@
 <body>
 
   <section class="section">
+
     <div class="titre-dashboard">
       <h1>Tableau de bord</h1>
       <button id="btn-ajouter-entreprise">Ajouter une entreprise</button>
     </div>
+
     <div class="backoffice-container">
+
       <section class="liste-panel">
         <h2>Entreprises</h2>
         <div id="liste-entreprises"></div>
       </section>
+
       <section class="details-panel">
         <h2>Détails</h2>
+
         <div id="details-entreprise">
           <p>Sélectionnez une entreprise pour afficher ses informations.</p>
         </div>
+
       </section>
+
       <section class="logo-panel">
         <h2>Logo</h2>
+
         <div id="logo-entreprise">
           <p>Sélectionnez une entreprise pour afficher son logo.</p>
         </div>
-        <button id="modifier-logo" class="hidden">
-          Edit logo 🌄
+
+        <button id="modifier-logo" class="btn-logo hidden">
+          🌄 Edit logo
         </button>
+
         <input type="file" id="nouveau-logo" class="hidden" accept="image/*">
+
       </section>
+
     </div>
 
     <section id="formulaire-entreprise" class="formulaire-panel hidden">
+
       <h2>Ajouter une entreprise</h2>
+
       <form id="form-entreprise">
 
         <label for="entreprise-nom">Nom de l'entreprise</label>
         <input type="text" id="entreprise-nom" name="entreprise-nom" required>
 
         <label for="logo">Logo</label>
-        <input type="file" class="input" id="logo" name="file" accept="image/*">
+        <input type="file" id="logo" name="file" accept="image/*">
 
         <label for="entreprise-adresse">Adresse</label>
         <input type="text" id="entreprise-adresse" name="entreprise-adresse" required>
@@ -64,20 +80,26 @@
 
         <label for="entreprise-continent">Continent</label>
         <select id="entreprise-continent" name="entreprise-continent" required>
+
           <option value="">Choisir un continent</option>
           <option value="europe">Europe</option>
           <option value="afrique">Afrique</option>
-          <option value="oceanie">Océanie</option>
           <option value="asie">Asie</option>
           <option value="amerique">Amérique</option>
+          <option value="oceanie">Océanie</option>
+
         </select>
 
         <button type="submit">
           Créer l'entreprise
         </button>
+
       </form>
+
     </section>
+
   </section>
+
 </body>
 
 </html>

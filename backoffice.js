@@ -1,5 +1,7 @@
 const urlApi = "http://localhost:8080/wp-json";
 const userStorage = sessionStorage.getItem("user");
+
+// Vérification de connexion utilisateur
 if (!userStorage) {
   window.location.href = "index.html";
 }
@@ -10,6 +12,8 @@ if (!user.token) {
 let entreprises = [];
 let contacts = [];
 let entrepriseActive = null;
+
+// Chargement des entreprises et contacts depuis WordPress
 async function chargerDonnees() {
   try {
     const [repEntreprises, repContacts] = await Promise.all([
@@ -31,6 +35,8 @@ async function chargerDonnees() {
     console.error(error);
   }
 }
+
+// Affichage de la liste des entreprises
 function afficherEntreprises() {
   const container = document.querySelector("#liste-entreprises");
   container.innerHTML = "";
@@ -44,18 +50,20 @@ function afficherEntreprises() {
           </li>
         </ul>
         <div class="entreprise-actions">
-          <button class="supprimer-entreprise" data-id="${entreprise.id}">
-          ❌
-          </button>
+          <button class="supprimer-entreprise" data-id="${entreprise.id}">❌</button>
         </div>
       </div>
     </div>`;
   });
+
+  // Ouverture des détails d'une entreprise
   document.querySelectorAll(".entreprise").forEach(card => {
     card.addEventListener("click", () => {
       afficherDetailsEntreprise(card.dataset.index);
     });
   });
+
+  // Suppression entreprise
   document.querySelectorAll(".supprimer-entreprise").forEach(btn => {
     btn.addEventListener("click", e => {
       e.stopPropagation();
@@ -63,6 +71,8 @@ function afficherEntreprises() {
     });
   });
 }
+
+// Affichage des informations d'une entreprise
 async function afficherDetailsEntreprise(index) {
   const entreprise = entreprises[index];
   entrepriseActive = entreprise;
@@ -70,9 +80,7 @@ async function afficherDetailsEntreprise(index) {
   container.innerHTML = `
   <div class="details-header">
     <h2>${entreprise.title.rendered}</h2>
-    <button class="modifier-entreprise">
-    📝
-    </button>
+    <button class="modifier-entreprise">📝</button>
   </div>
   <p><strong>Adresse :</strong><br><br>
   ${entreprise.acf?.["entreprise-adresse"] || ""}
@@ -86,6 +94,10 @@ async function afficherDetailsEntreprise(index) {
   <p><strong>Pays :</strong><br><br>
   ${entreprise.acf?.["entreprise-pays"] || ""}
   </p>
+  <p>
+  <strong>Continent :</strong><br><br>
+  ${entreprise.acf?.["entreprise-continent"] || ""}
+  </p>
   `;
   afficherLogoEntreprise(entreprise.featured_media);
   document.querySelector(".modifier-entreprise")
@@ -93,6 +105,8 @@ async function afficherDetailsEntreprise(index) {
       afficherFormulaireEdition(index);
     });
 }
+
+// Formulaire modification entreprise
 function afficherFormulaireEdition(index) {
   const entreprise = entreprises[index];
   const container = document.querySelector("#details-entreprise");
@@ -110,19 +124,29 @@ function afficherFormulaireEdition(index) {
     <label>Pays</label>
     <input name="entreprise-pays" value="${entreprise.acf?.["entreprise-pays"] || ""}">
     <button type="button" id="modifier-continent" class="btn-continent">
-      🌎 Edit 🌍 Continent 🌏
-      </button>
-      <div id="continent-container" class="hidden">
+    🌎 Edit 🌍 Continent 🌏
+    </button>
+    <div id="continent-container" class="hidden">
       <label>Continent</label>
       <select name="entreprise-continent">
-      <option value="">Choisir un continent</option>
-      <option value="europe" ${entreprise.acf?.["entreprise-continent"] === "europe" ? "selected" : ""}>Europe</option>
-      <option value="afrique" ${entreprise.acf?.["entreprise-continent"] === "afrique" ? "selected" : ""}>Afrique</option>
-      <option value="oceanie" ${entreprise.acf?.["entreprise-continent"] === "oceanie" ? "selected" : ""}>Océanie</option>
-      <option value="asie" ${entreprise.acf?.["entreprise-continent"] === "asie" ? "selected" : ""}>Asie</option>
-      <option value="amerique" ${entreprise.acf?.["entreprise-continent"] === "amerique" ? "selected" : ""}>Amérique</option>
+        <option value="">Choisir un continent</option>
+        <option value="europe" ${entreprise.acf?.["entreprise-continent"] === "europe" ? "selected" : ""}>
+        Europe
+        </option>
+        <option value="afrique" ${entreprise.acf?.["entreprise-continent"] === "afrique" ? "selected" : ""}>
+        Afrique
+        </option>
+        <option value="oceanie" ${entreprise.acf?.["entreprise-continent"] === "oceanie" ? "selected" : ""}>
+        Océanie
+        </option>
+        <option value="asie" ${entreprise.acf?.["entreprise-continent"] === "asie" ? "selected" : ""}>
+        Asie
+        </option>
+        <option value="amerique" ${entreprise.acf?.["entreprise-continent"] === "amerique" ? "selected" : ""}>
+        Amérique
+        </option>
       </select>
-      </div>
+    </div>
     <div class="actions-formulaire">
       <button type="button" id="annuler-edition">
       Annuler
@@ -133,6 +157,8 @@ function afficherFormulaireEdition(index) {
     </div>
   </form>
   `;
+
+  // Affiche ou cache le choix du continent
   document.querySelector("#modifier-continent")
     .addEventListener("click", () => {
       document.querySelector("#continent-container")
@@ -142,17 +168,14 @@ function afficherFormulaireEdition(index) {
     .addEventListener("click", () => {
       afficherDetailsEntreprise(index);
     });
-  document.querySelector("#modifier-continent")
-    .addEventListener("click", () => {
-      document.querySelector("#continent-container")
-        .classList.toggle("hidden");
-    });
   document.querySelector("#form-edit-entreprise")
     .addEventListener("submit", async e => {
       e.preventDefault();
       await modifierEntreprise(index);
     });
 }
+
+// Enregistrement des modifications dans WordPress
 async function modifierEntreprise(index) {
   const entreprise = entreprises[index];
   const form = document.querySelector("#form-edit-entreprise");
@@ -171,7 +194,8 @@ async function modifierEntreprise(index) {
           "entreprise-adresse": formData.get("entreprise-adresse"),
           "entreprise-codepostal": formData.get("entreprise-codepostal"),
           "entreprise-ville": formData.get("entreprise-ville"),
-          "entreprise-pays": formData.get("entreprise-pays")
+          "entreprise-pays": formData.get("entreprise-pays"),
+          "entreprise-continent": formData.get("entreprise-continent")
         }
       })
     });
@@ -186,6 +210,8 @@ async function modifierEntreprise(index) {
     console.error("Erreur modification :", error);
   }
 }
+
+// Affichage et modification du logo
 async function afficherLogoEntreprise(mediaId) {
   const container = document.querySelector("#logo-entreprise");
   if (!container) return;
@@ -228,6 +254,8 @@ async function afficherLogoEntreprise(mediaId) {
     }
   });
 }
+
+// Upload nouveau logo
 async function modifierLogoEntreprise(id, fichier) {
   try {
     const formData = new FormData();
@@ -270,6 +298,8 @@ async function modifierLogoEntreprise(id, fichier) {
     console.error("Erreur modification logo :", error);
   }
 }
+
+// Suppression entreprise
 async function supprimerEntreprise(id) {
   const confirmation = confirm("Voulez-vous supprimer cette entreprise ?");
   if (!confirmation) return;
