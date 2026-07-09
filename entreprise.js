@@ -1,33 +1,23 @@
+// Sélection des éléments du DOM
 const btnAjouter = document.querySelector("#btn-ajouter-entreprise");
 const formulaireEntreprise = document.querySelector("#formulaire-entreprise");
 const formEntreprise = document.querySelector("#form-entreprise");
 
-// Upload d'un logo dans WordPress
-const uploadMedia = async (fileData, altText) => {
-  const mediaFormData = new FormData();
-  mediaFormData.append("file", fileData);
+// 1. UPLOAD DE MÉDIA (AVEC METADONNÉES)
 
-  const resp = await fetch(`${urlApi}/wp/v2/media`, {
+const uploadImageAvecMeta = async (fileData, altText) => {
+  const formData = new FormData();
+  formData.append("file", fileData);
+
+  // A. Upload du fichier via notre helper centralisé
+  const mediaResult = await apiFetch("/wp/v2/media", {
     method: "POST",
-    headers: {
-      "Authorization": `Bearer ${user.token}`
-    },
-    body: mediaFormData
+    body: formData
   });
 
-  if (!resp.ok) {
-    throw new Error("Echec de téléversement");
-  }
-
-  const mediaResult = await resp.json();
-
-  // Ajout du texte alternatif
-  await fetch(`${urlApi}/wp/v2/media/${mediaResult.id}`, {
+  // B. Mise à jour des textes alternatifs (SEO/Accessibilité)
+  await apiFetch(`/wp/v2/media/${mediaResult.id}`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${user.token}`
-    },
     body: JSON.stringify({
       alt_text: altText,
       caption: altText,
@@ -38,74 +28,66 @@ const uploadMedia = async (fileData, altText) => {
   return mediaResult.id;
 };
 
-window.uploadMedia = uploadMedia;
+// Exposition globale si nécessaire dans d'autres scripts
+window.uploadImageAvecMeta = uploadImageAvecMeta;
 
-// Affichage du formulaire d'ajout
+// 2. GESTION DE L'INTERFACE
+// Affichage/Masquage du formulaire d'ajout
+
 if (btnAjouter && formulaireEntreprise) {
   btnAjouter.addEventListener("click", () => {
     formulaireEntreprise.classList.toggle("hidden");
   });
 }
 
-// Création d'une entreprise
+// 3. CRÉATION D'UNE ENTREPRISE
+
 if (formEntreprise) {
-  formEntreprise.addEventListener("submit", async e => {
+  formEntreprise.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const formData = new FormData(formEntreprise);
-    const entrepriseData = Object.fromEntries(formData.entries());
+    const entrepriseNom = formData.get("entreprise-nom");
+    const logoInput = document.querySelector("#logo");
 
-    const logo = document.querySelector("#logo");
     let uploadMediaId = null;
 
     try {
-
-      // Upload du logo si présent
-      if (logo && logo.files.length > 0) {
-        uploadMediaId = await uploadMedia(
-          logo.files[0],
-          formData.get("entreprise-nom")
-        );
+      // A. Upload du logo s'il y a un fichier sélectionné
+      if (logoInput?.files.length > 0) {
+        uploadMediaId = await uploadImageAvecMeta(logoInput.files[0], entrepriseNom);
       }
 
+      // B. Préparation des données (Object.fromEntries récupère tous les inputs d'un coup)
       const dataToSend = {
-        title: formData.get("entreprise-nom"),
+        title: entrepriseNom,
         status: "publish",
-        fields: entrepriseData
+        fields: Object.fromEntries(formData.entries()),
+        // Ajout conditionnel propre : n'ajoute la clé 'featured_media' que si l'ID existe
+        ...(uploadMediaId && { featured_media: uploadMediaId })
       };
 
-      if (uploadMediaId) {
-        dataToSend.featured_media = uploadMediaId;
-      }
-
-      const response = await fetch(`${urlApi}/wp/v2/entreprises`, {
+      // 3. Envoi à l'API WordPress
+      const data = await apiFetch("/wp/v2/entreprises", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${user.token}`
-        },
         body: JSON.stringify(dataToSend)
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        console.error(data);
-        alert("Erreur lors de la création");
-        return;
-      }
-
       console.log("Entreprise créée :", data);
-
       alert("Entreprise ajoutée avec succès");
+
+      // 4. Nettoyage et rafraîchissement
       formEntreprise.reset();
       formulaireEntreprise.classList.add("hidden");
 
-      await chargerDonnees();
+      // Vérification de sécurité avant d'appeler chargerDonnees
+      if (typeof chargerDonnees === "function") {
+        await chargerDonnees();
+      }
 
     } catch (error) {
       console.error("Erreur création entreprise :", error);
-      alert("Une erreur est survenue.");
+      alert("Une erreur est survenue lors de la création.");
     }
   });
 }
